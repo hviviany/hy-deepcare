@@ -55,13 +55,16 @@ except Exception:
 
 # 3. 사이드바 설정 및 긴급 연락처
 with st.sidebar:
-    st.header("⚙️ Hy_Deepcare 설정")
-    api_key = st.text_input(
-        "Gemini API Key 입력",
-        value=default_api_key,
-        type="password",
-        help="Google AI Studio에서 발급받은 Gemini API 키를 입력하세요.",
-    ).strip()
+    st.header("⚙️ Hy_Deepcare 안내")
+    if default_api_key:
+        api_key = default_api_key
+        st.success("✅ AI 상담 시스템이 연결되어 있습니다.")
+    else:
+        api_key = st.text_input(
+            "Gemini API Key 입력",
+            type="password",
+            help="Google AI Studio에서 발급받은 Gemini API 키를 입력하세요.",
+        ).strip()
 
     st.markdown("---")
     st.markdown("### 🚨 즉시 도움 받을 수 있는 곳")
